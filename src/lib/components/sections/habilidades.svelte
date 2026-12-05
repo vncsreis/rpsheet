@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { globalFicha } from '#lib/ficha.svelte.ts';
+	import { toTooltip } from '#lib/modificadores.svelte.ts';
 </script>
 
 <fieldset
@@ -17,12 +18,17 @@
 			>
 				{hab.toUpperCase()}
 			</div>
-			<input
-				class="input w-1/2 min-w-18 place-self-center"
-				type="number"
-				id={'hab_' + hab}
-				bind:value={globalFicha.ficha.hab[hab]}
-			/>
+			<label
+				class="tooltip input w-1/2 min-w-18 place-self-center"
+				data-tip={toTooltip(globalFicha.getMods(hab).mods)}
+			>
+				<input type="number" id={'hab_' + hab} bind:value={globalFicha.ficha.hab[hab]} />
+				{#if globalFicha.getMods(hab).total > 0}
+					<span class="badge badge-xs badge-success">+{globalFicha.getMods(hab).total}</span>
+				{:else if globalFicha.getMods(hab).total < 0}
+					<span class="badge badge-xs badge-error">{globalFicha.getMods(hab).total}</span>
+				{/if}
+			</label>
 			<span class="w-1/2 place-self-center rounded-md border border-base-300 px-4 py-2">
 				{globalFicha.getModHab(hab)}
 			</span>

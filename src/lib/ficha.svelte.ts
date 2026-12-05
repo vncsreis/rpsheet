@@ -713,7 +713,7 @@ export class FichaState {
 	}
 
 	getModHab(hab: string) {
-		return Math.floor((this.ficha.hab[hab] - 10) / 2);
+		return Math.floor((this.ficha.hab[hab] + this.getMods(hab).total - 10) / 2);
 	}
 }
 
