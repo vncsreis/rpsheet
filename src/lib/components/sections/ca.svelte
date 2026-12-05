@@ -5,10 +5,14 @@
 
 {#snippet caField(label: string, value: number)}
 	<label
-		class="floating-label flex min-w-24 {label === 'Outros' ? 'tooltip' : ''}"
+		class="floating-label flex min-w-24 {label === 'Outros' || label === 'Mod. de Tamanho'
+			? 'tooltip'
+			: ''}"
 		data-tip={label === 'Outros'
-			? toTooltip(globalFicha.getMods('ca').mods) + globalFicha.modTamanhoCa.tooltipMessage
-			: null}
+			? toTooltip(globalFicha.getMods('ca').mods)
+			: label === 'Mod. de Tamanho'
+				? globalFicha.modTamanhoCa.tooltipMessage
+				: null}
 	>
 		<span class="text-lg">{label}</span>
 		<input
@@ -40,7 +44,7 @@
 			{@render caField('Bônus de Armadura', globalFicha.ficha.armadura.bonus_ca)}
 			{@render caField('Bônus de Escudo', globalFicha.ficha.escudo.bonus_ca)}
 			{@render caField('Mod. de Tamanho', globalFicha.modTamanhoCa.valor)}
-			{@render caField('Outros', globalFicha.getMods('ca').total + globalFicha.modTamanhoCa.valor)}
+			{@render caField('Outros', globalFicha.getMods('ca').total)}
 		</div>
 	</div>
 </fieldset>

@@ -18,13 +18,21 @@
 		<tbody>
 			<tr>
 				<td>BBA</td>
-				<td>{globalFicha.ficha.bba}</td>
-				<td>{globalFicha.ficha.bba}</td>
+				<td>{globalFicha.bba}</td>
+				<td>{globalFicha.bba}</td>
 			</tr>
 			<tr>
 				<td>Mod. Hab.</td>
-				<td>{globalFicha.getModHab('for')}</td>
-				<td>{globalFicha.getModHab('des')}</td>
+				<td>
+					<div class="tooltip" data-tip="FOR">
+						{globalFicha.getModHab('for')}
+					</div>
+				</td>
+				<td>
+					<div class="tooltip" data-tip="DES">
+						{globalFicha.getModHab('des')}
+					</div>
+				</td>
 			</tr>
 			<tr>
 				<td>Mod. Tamanho</td>
@@ -64,7 +72,7 @@
 					</div>
 				</td>
 			</tr>
-			<tr>
+			<tr class="font-bold">
 				<td>Total</td>
 				<td>{globalFicha.ataque.corpo}</td>
 				<td>{globalFicha.ataque.distancia}</td>
