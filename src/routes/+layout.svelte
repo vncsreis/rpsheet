@@ -6,10 +6,11 @@
 	import type { Ficha } from '#lib/ficha.interface.ts';
 	import { MODS } from '#lib/modificadores.svelte.ts';
 	import { LABELS } from '#lib/labels.svelte.ts';
+	import { ExclamationCircle, Icon } from 'svelte-hero-icons';
 
 	let { children }: LayoutProps = $props();
 
-	let loadedFicha = $state.snapshot(globalFicha.ficha);
+	let loadedFicha = $state($state.snapshot(globalFicha.ficha));
 	let fichaFileName = $state('nova_ficha.json');
 	let files = $state<FileList>();
 	let ficha = $state<Ficha>();
@@ -97,7 +98,12 @@
 
 {#if globalFicha.ficha}
 	<header class="flex flex-row items-center justify-between border-b-2 border-base-300 p-2">
-		<h1 class="text-2xl">RPSheet</h1>
+		<h1 class="flex flex-row items-center gap-4 text-2xl">
+			RPSheet
+			{#if JSON.stringify(loadedFicha) !== JSON.stringify(globalFicha.ficha)}
+				<Icon src={ExclamationCircle} size="20" />
+			{/if}
+		</h1>
 		<div>
 			<button
 				class="btn"
