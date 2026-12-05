@@ -14,15 +14,15 @@
 		let tooltipMessage = toTooltip(mods.mods);
 
 		if (pericia.penalidade) {
-			const { penalidade: penalidadeArmadura } = globalFicha.ficha.armadura;
-			const { penalidade: penalidadeEscudo } = globalFicha.ficha.escudo;
+			const penalidadeArmadura = Math.abs(globalFicha.ficha.armadura.penalidade);
+			const penalidadeEscudo = Math.abs(globalFicha.ficha.escudo.penalidade);
 
 			if (penalidadeArmadura > 0) {
 				mods.total -= penalidadeArmadura;
 				tooltipMessage = tooltipMessage + ` Armadura (-${penalidadeArmadura});`;
 			}
 
-			if (penalidadeEscudo > 0) {
+			if (Math.abs(penalidadeEscudo) > 0) {
 				mods.total -= penalidadeEscudo;
 				tooltipMessage = tooltipMessage + ` Escudo (-${penalidadeEscudo});`;
 			}
@@ -83,6 +83,13 @@
 		</thead>
 		<tbody>
 			{#each globalFicha.ficha.pericias as pericia, i}
+				{const { total: modifierTotal, tooltipMessage: modifierTooltipMessage } = $derived.by(
+					() => {
+						if (globalFicha.ficha.info) {
+							return handleOutros(pericia);
+						}
+					}
+				)}
 				{const grad = $derived(
 					pericia.treinada ? globalFicha.nivel + 3 : Math.floor(globalFicha.nivel / 2)
 				)}
@@ -100,20 +107,18 @@
 							bind:value={globalFicha.ficha.pericias[i].nome}
 						/></td
 					>
-					{@render periciaNumberField(grad + globalFicha.getModHab(pericia.hab), pericia)}
+					{@render periciaNumberField(
+						grad + globalFicha.getModHab(pericia.hab) + modifierTotal,
+						pericia
+					)}
 					{@render periciaNumberField(grad, pericia)}
 					{@render periciaNumberField(globalFicha.getModHab(pericia.hab), pericia, true)}
 					<td>
-						{const { total, tooltipMessage } = $derived.by(() => {
-							if (globalFicha.ficha.info) {
-								return handleOutros(pericia);
-							}
-						})}
-						<div data-tip={tooltipMessage} class="tooltip">
+						<div data-tip={modifierTooltipMessage} class="tooltip">
 							<input
 								class=" input max-w-18 input-sm"
 								type="number"
-								value={total}
+								value={modifierTotal}
 								readonly
 								disabled={pericia.treinamento && !pericia.treinada}
 							/>
