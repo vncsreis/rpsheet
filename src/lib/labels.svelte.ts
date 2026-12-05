@@ -7,6 +7,9 @@ export function getLabel(id: string) {
 }
 
 export let LABELS = $state<Record<string, { name: string; type?: string }>>({
+	'': {
+		name: ''
+	},
 	nome: {
 		name: 'Nome',
 		type: 'text'
