@@ -21,7 +21,7 @@ export interface Ficha {
 		nome: string;
 		dist: number;
 	}[];
-	classes: { nome: string; nivel: number }[];
+	classes: { nome: string; nivel: number; bba: number }[];
 	pv: {
 		total: number;
 		atual: number;
@@ -52,7 +52,6 @@ export interface Ficha {
 		descr: string;
 	}[];
 	hab: Record<Habilidade, number>;
-	bba: number;
 	pericias: {
 		nome: string;
 		penalidade: boolean;

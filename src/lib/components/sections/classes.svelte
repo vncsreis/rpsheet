@@ -3,7 +3,7 @@
 	import { Icon, Plus, Trash } from 'svelte-hero-icons';
 
 	function addClasse() {
-		globalFicha.ficha.classes.push({ nome: '', nivel: null });
+		globalFicha.ficha.classes.push({ nome: '', nivel: null, bba: null });
 	}
 
 	function removeClasse(classeIndex: number) {
@@ -23,17 +23,32 @@
 			{#each globalFicha.ficha.classes as _, i}
 				<div class="flex flex-row gap-4">
 					<div class="join flex flex-row">
-						<input
-							type="text"
-							bind:value={globalFicha.ficha.classes[i].nome}
-							class="input join-item"
-						/>
-						<input
-							type="number"
-							bind:value={globalFicha.ficha.classes[i].nivel}
-							class="input join-item"
-						/>
+						<label class="floating-label">
+							<span class="text-lg">Nome</span>
+							<input
+								type="text"
+								bind:value={globalFicha.ficha.classes[i].nome}
+								class="input join-item"
+							/>
+						</label>
+						<label class="floating-label">
+							<span class="text-lg">Nível</span>
+							<input
+								type="number"
+								bind:value={globalFicha.ficha.classes[i].nivel}
+								class="input join-item"
+							/>
+						</label>
+						<label class="floating-label">
+							<span class="text-lg">BBA</span>
+							<input
+								type="number"
+								bind:value={globalFicha.ficha.classes[i].bba}
+								class="input join-item"
+							/>
+						</label>
 					</div>
+
 					<button onclick={() => removeClasse(i)} class="btn btn-circle"
 						><Icon src={Trash} size="20" /></button
 					>
