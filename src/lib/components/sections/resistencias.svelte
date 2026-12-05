@@ -56,7 +56,7 @@
 					</div>
 				</td>
 			</tr>
-			<tr>
+			<tr class="font-bold">
 				<td>Total</td>
 				<td
 					>{Math.floor(globalFicha.nivel / 2) +
