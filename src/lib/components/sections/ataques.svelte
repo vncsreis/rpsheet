@@ -74,8 +74,16 @@
 			</tr>
 			<tr class="font-bold">
 				<td>Total</td>
-				<td>{globalFicha.ataque.corpo}</td>
-				<td>{globalFicha.ataque.distancia}</td>
+				<td
+					>{globalFicha.ataque.corpo +
+						globalFicha.getMods('ataque').total +
+						globalFicha.getMods('ataque_corpo').total}</td
+				>
+				<td
+					>{globalFicha.ataque.distancia +
+						globalFicha.getMods('ataque').total +
+						globalFicha.getMods('ataque_distancia').total}</td
+				>
 			</tr>
 		</tbody>
 	</table>
