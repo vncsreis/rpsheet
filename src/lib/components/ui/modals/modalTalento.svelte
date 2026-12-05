@@ -64,6 +64,10 @@
 		}
 	}
 
+	function cancel() {
+		talento = $state.snapshot(_talento);
+	}
+
 	// function removeTalento(talentoIndex: number) {
 	// 	globalFicha.ficha.talentos.splice(talentoIndex, 1);
 	// }
@@ -139,7 +143,7 @@
 						}
 					}}>Salvar</button
 				>
-				<button class="btn w-24 cursor-pointer rounded-md p-2">Cancelar</button>
+				<button class="btn w-24 cursor-pointer rounded-md p-2" onclick={cancel}>Cancelar</button>
 			</div>
 		</form>
 	</div>

@@ -25,6 +25,8 @@
 		});
 
 		globalFicha.ficha.pericias.sort((a, b) => (a.nome > b.nome ? 1 : -1));
+
+		pericia = {};
 	}
 
 	function updatePericia(index: number) {
@@ -47,7 +49,7 @@
 	}
 
 	function cancel() {
-		pericia = $state.snapshot(pericia);
+		pericia = $state.snapshot(_pericia);
 	}
 
 	function generateId(name: string) {

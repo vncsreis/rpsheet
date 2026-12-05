@@ -43,6 +43,8 @@
 				ativo?: boolean;
 			})
 		});
+
+		status = {};
 	}
 
 	function updateStatus(index: number) {
@@ -60,6 +62,10 @@
 				})
 			};
 		}
+	}
+
+	function cancel() {
+		status = $state.snapshot(_status);
 	}
 </script>
 
@@ -133,7 +139,7 @@
 						}
 					}}>Salvar</button
 				>
-				<button class="btn w-24 cursor-pointer rounded-md p-2">Cancelar</button>
+				<button class="btn w-24 cursor-pointer rounded-md p-2" onclick={cancel}>Cancelar</button>
 			</div>
 		</form>
 	</div>
