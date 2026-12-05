@@ -4,7 +4,7 @@
 	import { MODS } from '#lib/modificadores.svelte.ts';
 	import { Icon, Trash, Plus, InformationCircle } from 'svelte-hero-icons';
 
-	let { magia: _magia = {}, magiaIndex = null } = $props();
+	let { magia: _magia = { usos: 0 }, magiaIndex = null } = $props();
 
 	// Cria cópia da magia dentro do modal
 	// svelte-ignore state_referenced_locally
@@ -19,9 +19,9 @@
 
 	function addMod() {
 		if (Object.hasOwn(magia, 'modificadores')) {
-			magia.modificadores.push({ tipo: null, valor: 0 });
+			magia.modificadores.push({ tipo: '', valor: 0 });
 		} else {
-			magia.modificadores = [{ tipo: null, valor: 0 }];
+			magia.modificadores = [{ tipo: '', valor: 0 }];
 		}
 	}
 
@@ -54,6 +54,8 @@
 				usos?: number;
 			})
 		});
+
+		magia = { usos: 0 };
 	}
 
 	function updateMagia(index: number) {

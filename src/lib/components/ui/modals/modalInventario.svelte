@@ -18,9 +18,9 @@
 
 	function addMod() {
 		if (Object.hasOwn(item, 'modificadores')) {
-			item.modificadores.push({ tipo: null, valor: 0 });
+			item.modificadores.push({ tipo: '', valor: 0 });
 		} else {
-			item.modificadores = [{ tipo: null, valor: 0 }];
+			item.modificadores = [{ tipo: '', valor: 0 }];
 		}
 	}
 
@@ -43,6 +43,8 @@
 				quantidade: number;
 			})
 		});
+
+		item = {};
 	}
 
 	function updateItem(index: number) {

@@ -13,14 +13,16 @@
 	let modsArray = $derived((status.modificadores ?? []).map((mod) => mod.tipo));
 
 	function organizeSelect(statusMods: string[], generalMods: string[]) {
-		return [...generalMods.filter((mod) => !statusMods.includes(mod)), ...statusMods];
+		return [...generalMods.filter((mod) => !statusMods.includes(mod)), ...statusMods].filter(
+			(mod) => mod !== ''
+		);
 	}
 
 	function addMod() {
 		if (Object.hasOwn(status, 'modificadores')) {
-			status.modificadores.push({ tipo: null, valor: 0 });
+			status.modificadores.push({ tipo: '', valor: 0 });
 		} else {
-			status.modificadores = [{ tipo: null, valor: 0 }];
+			status.modificadores = [{ tipo: '', valor: 0 }];
 		}
 	}
 
@@ -96,7 +98,9 @@
 					<div class="flex flex-row gap-2">
 						<select class="select" bind:value={status.modificadores[j].tipo}>
 							{#each organizeSelect(modsArray, MODS) as mod}
-								<option value={mod} disabled={modsArray.includes(mod)}>{LABELS[mod].name}</option>
+								<option value={mod} disabled={modsArray.includes(mod)}
+									>{LABELS[mod] ? LABELS[mod].name : ''}</option
+								>
 							{/each}
 						</select>
 						<input

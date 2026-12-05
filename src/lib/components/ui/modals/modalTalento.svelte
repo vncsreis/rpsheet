@@ -13,14 +13,16 @@
 	let modsArray = $derived((talento.modificadores ?? []).map((mod) => mod.tipo));
 
 	function organizeSelect(talentoMods: string[], generalMods: string[]) {
-		return [...generalMods.filter((mod) => !talentoMods.includes(mod)), ...talentoMods];
+		return [...generalMods.filter((mod) => !talentoMods.includes(mod)), ...talentoMods].filter(
+			(mod) => mod !== ''
+		);
 	}
 
 	function addMod() {
 		if (Object.hasOwn(talento, 'modificadores')) {
-			talento.modificadores.push({ tipo: null, valor: 0 });
+			talento.modificadores.push({ tipo: '', valor: 0 });
 		} else {
-			talento.modificadores = [{ tipo: null, valor: 0 }];
+			talento.modificadores = [{ tipo: '', valor: 0 }];
 		}
 	}
 
@@ -41,6 +43,8 @@
 				ativo?: boolean;
 			})
 		});
+
+		talento = {};
 	}
 
 	function updateTalento(index: number) {
@@ -100,7 +104,9 @@
 					<div class="flex flex-row gap-2">
 						<select class="select" bind:value={talento.modificadores[j].tipo}>
 							{#each organizeSelect(modsArray, MODS) as mod}
-								<option value={mod} disabled={modsArray.includes(mod)}>{LABELS[mod].name}</option>
+								<option value={mod} disabled={modsArray.includes(mod)}
+									>{LABELS[mod] ? LABELS[mod].name : ''}</option
+								>
 							{/each}
 						</select>
 						<input
