@@ -71,7 +71,9 @@
 			</div>
 			{#if statusOpen.includes(i)}
 				<div transition:slide class="flex flex-col">
-					<p class="text-md rounded-md p-2">{globalFicha.ficha.status[i].descr}</p>
+					<p class="text-md rounded-md p-2 whitespace-pre-line">
+						{globalFicha.ficha.status[i].descr}
+					</p>
 					<div class="flex flex-col gap-2">
 						{#each globalFicha.ficha.status[i].modificadores as mod, j}
 							<div class="flex flex-row items-center gap-2 font-bold">
