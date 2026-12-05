@@ -45,7 +45,6 @@ export const NOVA_FICHA: Ficha = {
 		sab: 0,
 		car: 0
 	},
-	bba: 0,
 	pericias: [
 		{
 			nome: 'Acrobacia',
@@ -230,8 +229,8 @@ export const FICHA: Ficha = {
 		}
 	],
 	classes: [
-		{ nome: 'Druida', nivel: 7 },
-		{ nome: 'Clerigo', nivel: 2 }
+		{ nome: 'Druida', nivel: 7, bba: 4 },
+		{ nome: 'Clerigo', nivel: 2, bba: 2 }
 	],
 	pv: {
 		total: 45,
@@ -281,7 +280,6 @@ export const FICHA: Ficha = {
 		sab: 19,
 		car: 14
 	},
-	bba: 5,
 	pericias: [
 		{
 			nome: 'Acrobacia',
@@ -593,8 +591,16 @@ export class FichaState {
 
 	get modHabDes() {
 		const { armadura, escudo } = this.ficha;
-		const maxDes = armadura.max_des < escudo.max_des ? armadura.max_des : escudo.max_des;
+
+		let armaduraMaxDes = armadura.nome.trim() === '' ? null : armadura.max_des;
+		let escudoMaxDes = escudo.nome.trim() === '' ? null : escudo.max_des;
+
+		const maxDes = Math.max(armaduraMaxDes, escudoMaxDes);
 		const modHab = Math.floor((this.ficha.hab.des - 10) / 2);
+
+		if (armaduraMaxDes === null && escudoMaxDes === null) {
+			return modHab;
+		}
 
 		return modHab > maxDes ? maxDes : modHab;
 	}
@@ -604,10 +610,12 @@ export class FichaState {
 
 		const talentos = this.ficha.talentos.reduce((acc, talento) => {
 			if (!talento.requerAtivacao || talento.ativo) {
-				for (const mod of talento.modificadores) {
-					if (mod.tipo === id) {
-						total += mod.valor;
-						acc.push({ nome: talento.nome, valor: mod.valor, tipo: 'talento' });
+				if ((talento.modificadores ?? []).length > 0) {
+					for (const mod of talento.modificadores) {
+						if (mod.tipo === id) {
+							total += mod.valor;
+							acc.push({ nome: talento.nome, valor: mod.valor, tipo: 'talento' });
+						}
 					}
 				}
 			}
@@ -617,10 +625,12 @@ export class FichaState {
 
 		const inventario = this.ficha.inventario.reduce((acc, inventario) => {
 			if (!inventario.requerAtivacao || inventario.ativo) {
-				for (const mod of inventario.modificadores) {
-					if (mod.tipo === id) {
-						total += mod.valor;
-						acc.push({ nome: inventario.nome, valor: mod.valor, tipo: 'talento' });
+				if ((inventario.modificadores ?? []).length > 0) {
+					for (const mod of inventario.modificadores) {
+						if (mod.tipo === id) {
+							total += mod.valor;
+							acc.push({ nome: inventario.nome, valor: mod.valor, tipo: 'talento' });
+						}
 					}
 				}
 			}
@@ -630,10 +640,12 @@ export class FichaState {
 
 		const magias = this.ficha.magias.reduce((acc, magia) => {
 			if (magia.ativo) {
-				for (const mod of magia.modificadores) {
-					if (mod.tipo === id) {
-						total += mod.valor;
-						acc.push({ nome: magia.nome, valor: mod.valor, tipo: 'magia' });
+				if ((magia.modificadores ?? []).length > 0) {
+					for (const mod of magia.modificadores) {
+						if (mod.tipo === id) {
+							total += mod.valor;
+							acc.push({ nome: magia.nome, valor: mod.valor, tipo: 'magia' });
+						}
 					}
 				}
 			}
@@ -643,10 +655,12 @@ export class FichaState {
 
 		const status = this.ficha.status.reduce((acc, s) => {
 			if (!s.requerAtivacao || s.ativo) {
-				for (const mod of s.modificadores) {
-					if (mod.tipo === id) {
-						total += mod.valor;
-						acc.push({ nome: s.nome, valor: mod.valor, tipo: 'status' });
+				if ((s.modificadores ?? []).length > 0) {
+					for (const mod of s.modificadores) {
+						if (mod.tipo === id) {
+							total += mod.valor;
+							acc.push({ nome: s.nome, valor: mod.valor, tipo: 'status' });
+						}
 					}
 				}
 			}
@@ -687,22 +701,19 @@ export class FichaState {
 		);
 	}
 
-	get ataque() {
-		const { bba } = this.ficha;
+	get bba() {
+		return this.ficha.classes.reduce((prev, curr) => curr.bba + prev, 0);
+	}
 
+	get ataque() {
 		return {
-			corpo: bba + this.getModHab('for') + this.modTamanhoCa.valor,
-			distancia: bba + this.modHabDes + this.modTamanhoCa.valor
+			corpo: this.bba + this.getModHab('for') + this.modTamanhoCa.valor,
+			distancia: this.bba + this.getModHab('des') + this.modTamanhoCa.valor
 		};
 	}
 
 	getModHab(hab: string) {
-		switch (hab.toLowerCase()) {
-			case 'des':
-				return this.modHabDes;
-			default:
-				return Math.floor((this.ficha.hab[hab] - 10) / 2);
-		}
+		return Math.floor((this.ficha.hab[hab] - 10) / 2);
 	}
 }
 
